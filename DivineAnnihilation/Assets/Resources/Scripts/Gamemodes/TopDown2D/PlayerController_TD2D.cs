@@ -47,7 +47,7 @@ namespace Neverway
         // Reference Variables
         //=-----------------=
         private GameInstance gameInstance;
-        private Rigidbody rigidbody;
+        private Rigidbody2D rigidbody;
         private Camera viewCamera;
         private InputActions.TopDownActions tdActions;
         private BoxCollider2D collider1;
@@ -63,7 +63,7 @@ namespace Neverway
         {
             // Get references
             gameInstance = FindObjectOfType<GameInstance>();
-            rigidbody = _pawn.GetComponent<Rigidbody>();
+            rigidbody = _pawn.GetComponent<Rigidbody2D>();
             viewCamera = _pawn.GetComponentInChildren<Camera>();
 
             // Setup inputs
@@ -286,38 +286,16 @@ namespace Neverway
 
         private void MovePlayer(Pawn _pawn)
         {
-            var currentVelocity = rigidbody.velocity;
-            var desiredGroundVelocity = moveDirection * (_pawn.currentState.movementSpeed * _pawn.currentState.movementMultiplier);
-            var desiredAirVelocity = moveDirection * (_pawn.currentState.movementSpeed * (_pawn.currentState.movementMultiplier * _pawn.currentState.airMovementMultiplier));
-            var groundAccelerationRate = 0.1f;
-            var slopeAccelerationRate = 0.25f;
-            var airAccelerationRate = 0.2f;
+            var curPosition = _pawn.transform.position;
 
             // Ground Movement
             if (_pawn.IsGrounded2D())
             {
-                // if current is less than target and target is positive, or current is greater than target and target is negative
-                if (currentVelocity.x < desiredGroundVelocity.x && desiredGroundVelocity.x > 0f || currentVelocity.x > desiredGroundVelocity.x && desiredGroundVelocity.x < 0f )
-                {
-                    rigidbody.velocity += new Vector3(desiredGroundVelocity.x*groundAccelerationRate, 0, 0);
-                }
-                if (currentVelocity.y < desiredGroundVelocity.y && desiredGroundVelocity.y > 0f || currentVelocity.y > desiredGroundVelocity.y && desiredGroundVelocity.y < 0f )
-                {
-                    rigidbody.velocity += new Vector3(0, desiredGroundVelocity.y*groundAccelerationRate, 0);
-                }
+               rigidbody.MovePosition(curPosition + new Vector3(moveDirection.x, moveDirection.y, curPosition.z) * (_pawn.currentState.movementSpeed * _pawn.currentState.movementMultiplier * Time.fixedDeltaTime));
             }
             // Air Movement
             else
             {
-                // if current is less than target and target is positive, or current is greater than target and target is negative
-                if (currentVelocity.x < desiredAirVelocity.x && desiredAirVelocity.x > 0f || currentVelocity.x > desiredAirVelocity.x && desiredAirVelocity.x < 0f )
-                {
-                    rigidbody.velocity += new Vector3(desiredAirVelocity.x*airAccelerationRate, 0, 0);
-                }
-                if (currentVelocity.y < desiredAirVelocity.y && desiredAirVelocity.y > 0f || currentVelocity.y > desiredAirVelocity.y && desiredAirVelocity.y < 0f )
-                {
-                    rigidbody.velocity += new Vector3(0, desiredAirVelocity.y*airAccelerationRate, 0);
-                }
             }
         }
 
@@ -337,15 +315,11 @@ namespace Neverway
         {
             if (tdActions.Action.IsPressed() && _pawn.IsGrounded2D())
             {
-                _pawn.currentState.movementSpeed = Mathf.Lerp(_pawn.currentState.movementSpeed,
-                    _pawn.defaultState.movementSpeed * _pawn.currentState.sprintSpeedMultiplier,
-                    _pawn.currentState.sprintAcceleration * Time.deltaTime);
+                _pawn.currentState.movementSpeed = Mathf.Lerp(_pawn.currentState.movementSpeed, _pawn.defaultState.movementSpeed * _pawn.currentState.sprintSpeedMultiplier, _pawn.currentState.sprintAcceleration * Time.deltaTime);
             }
             else
             {
-                _pawn.currentState.movementSpeed = Mathf.Lerp(_pawn.currentState.movementSpeed,
-                    _pawn.defaultState.movementSpeed,
-                    _pawn.currentState.sprintAcceleration * Time.deltaTime);
+                _pawn.currentState.movementSpeed = Mathf.Lerp(_pawn.currentState.movementSpeed, _pawn.defaultState.movementSpeed, _pawn.currentState.sprintAcceleration * Time.deltaTime);
             }
         }
 

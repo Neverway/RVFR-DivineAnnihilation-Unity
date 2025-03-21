@@ -19,7 +19,7 @@ MonoBehaviour:
   characterName: 
   health: 100
   invulnerabilityTime: 0.2
-  movementSpeed: 6
+  movementSpeed: 3
   team: 
   animationController: {fileID: 0}
   characterSounds:
@@ -32,16 +32,16 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 2113537
-  groundDrag: 8
+  groundDrag: 1
   airDrag: 1
-  maxHorizontalMovementSpeed: 6
+  maxHorizontalMovementSpeed: 12
   maxHorizontalAirSpeed: 8.5
   movementMultiplier: 1
   airMovementMultiplier: 1.1
   gravityMultiplier: 225
   jumpForce: 2800
-  sprintSpeedMultiplier: 1.25
-  sprintAcceleration: 1
+  sprintSpeedMultiplier: 1.5
+  sprintAcceleration: 55
   maxStepHeight: 0
   stepSearchOvershoot: 0
   steepSlopeAngle: 50
