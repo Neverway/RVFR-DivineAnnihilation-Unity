@@ -77,5 +77,76 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6276463742160257089, guid: 47af05ebdd106fc8da565664606218af,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8013711306887691535}
+    - targetCorrespondingSourceObject: {fileID: 6276463742160257089, guid: 47af05ebdd106fc8da565664606218af,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 265713913438467979}
   m_SourcePrefab: {fileID: 100100000, guid: 47af05ebdd106fc8da565664606218af, type: 3}
+--- !u!1 &3593733295858466120 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6276463742160257089, guid: 47af05ebdd106fc8da565664606218af,
+    type: 3}
+  m_PrefabInstance: {fileID: 7405602104191483145}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8013711306887691535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3593733295858466120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29ef5a01b4ff4fd80b42240aae62c56d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _isPowered: 0
+  animator: {fileID: 0}
+  owningTeam: 
+  affectsOwnTeam: 0
+  ignoreHeldObjects: 1
+  disabledObjectsExitVolume: 1
+  pawnsInTrigger: []
+  propsInTrigger: []
+  targetEntity: {fileID: 0}
+  targetProp: {fileID: 0}
+  worldID: 
+  useIndexInsteadOfID: 0
+  indexBackwards: 0
+--- !u!114 &265713913438467979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3593733295858466120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66a2b6dd573eced7f98260ed9f7d8d60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _isPowered: 0
+  animator: {fileID: 0}
+  owningTeam: 
+  affectsOwnTeam: 0
+  ignoreHeldObjects: 1
+  disabledObjectsExitVolume: 1
+  pawnsInTrigger: []
+  propsInTrigger: []
+  targetEntity: {fileID: 0}
+  targetProp: {fileID: 0}
+  resetsAutomatically: 1
+  checksOnlyForPlayer: 1
+  resetSignal: {fileID: 0}
+  onOccupied:
+    m_PersistentCalls:
+      m_Calls: []
+  onUnoccupied:
+    m_PersistentCalls:
+      m_Calls: []
+  hasBeenTriggered: 0

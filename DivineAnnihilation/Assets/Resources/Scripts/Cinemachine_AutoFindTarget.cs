@@ -50,6 +50,7 @@ public class Cinemachine_AutoFindTarget : MonoBehaviour
         if (!virtualCamera.Follow && gameInstance.localPlayerCharacter)
         {
             virtualCamera.Follow = gameInstance.localPlayerCharacter.gameObject.transform;
+            gameObject.transform.position = gameInstance.localPlayerCharacter.gameObject.transform.position;
         }
     }
 

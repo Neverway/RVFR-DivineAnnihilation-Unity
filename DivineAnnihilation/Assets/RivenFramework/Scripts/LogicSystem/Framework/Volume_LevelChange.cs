@@ -40,10 +40,20 @@ namespace Neverway.Framework.LogicSystem
         //=-----------------=
         private new void OnTriggerEnter2D(Collider2D _other)
         {
-            if (GetPlayerInTrigger())
+            if (_other.transform.parent.GetComponent<Pawn>())
             {
+                DevConsole.Log("Player has entered a load trigger", "WorldLoader");
+                if (!_other.transform.parent.GetComponent<Pawn>().isPossessed) return;
                 if (!worldLoader) worldLoader = FindObjectOfType<WorldLoader>();
-                worldLoader.LoadWorld(worldID);
+                if (useIndexInsteadOfID)
+                {
+                    worldLoader.LoadByIndex(SceneManager.GetActiveScene().buildIndex + 1);
+                }
+                else if (!useIndexInsteadOfID)
+                {
+                    DevConsole.Log($"Firing StreamLoadWorld({worldID})", "WorldLoader");
+                    worldLoader.StreamLoadWorld(worldID);
+                }
             }
         }
 
