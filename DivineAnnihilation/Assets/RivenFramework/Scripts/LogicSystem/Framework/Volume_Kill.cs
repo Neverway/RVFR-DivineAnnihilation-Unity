@@ -37,7 +37,7 @@ namespace Neverway.Framework.LogicSystem
             base.OnTriggerEnter2D(_other); // Call the base class method
             if (_other.CompareTag("Pawn"))
             {
-                _other.GetComponent<Pawn>().Kill();
+                _other.transform.parent.GetComponent<Pawn>().Kill();
             }
         }
 

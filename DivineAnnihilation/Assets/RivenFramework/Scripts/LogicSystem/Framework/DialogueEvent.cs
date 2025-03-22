@@ -8,6 +8,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace Neverway.Framework.LogicSystem
 {
@@ -18,6 +19,7 @@ namespace Neverway.Framework.LogicSystem
         [TextArea] public string text;
         public float textSpeed=1f;
         public float endDelay=1f;
+        public UnityEvent OnCompleted;
     }
 
     [Serializable]

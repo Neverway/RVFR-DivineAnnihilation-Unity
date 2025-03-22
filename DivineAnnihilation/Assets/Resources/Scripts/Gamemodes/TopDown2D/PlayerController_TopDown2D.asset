@@ -16,4 +16,5 @@ MonoBehaviour:
   noclipCheat: 1
   yRotation: 0
   xRotation: 0
-  interactionVolume: {fileID: 0}
+  interactionVolume: {fileID: 1735361680310522073, guid: dd23e62b9b5543c19a8abf4625c4abb7,
+    type: 3}

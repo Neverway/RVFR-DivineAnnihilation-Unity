@@ -314,7 +314,7 @@ namespace Neverway.Framework.ApplicationManagement
             }
             else
             {
-                UnityEngine.Application.targetFrameRate = 0;
+                UnityEngine.Application.targetFrameRate = -1;
             }
 
             // Framecounter

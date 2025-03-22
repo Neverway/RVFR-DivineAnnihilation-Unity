@@ -52,8 +52,8 @@ namespace Neverway.Framework.PawnManagement
 
             // Only set the scale to the parallax scale if the correct gamemode is active
             transform.localScale =
-                gameInstance.GetCurrentGamemode().Contains("Topdown2D") ? parallaxScale : originalScale;
-            if (!gameInstance.GetCurrentGamemode().Contains("Topdown2D"))
+                gameInstance.GetCurrentGamemode().Contains("TopDown") ? parallaxScale : originalScale;
+            if (!gameInstance.GetCurrentGamemode().Contains("TopDown"))
             {
                 transform.position = originalPosition;
                 return;

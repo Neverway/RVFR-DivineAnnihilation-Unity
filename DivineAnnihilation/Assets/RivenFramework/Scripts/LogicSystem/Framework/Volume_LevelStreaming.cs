@@ -65,16 +65,31 @@ namespace Neverway.Framework.LogicSystem
             Gizmos.DrawWireCube(transform.position+exitOffset, transform.localScale);
         }
 
-        private new void OnTriggerEnter2D(Collider2D _other)
+        private new void OnTriggerStay2D(Collider2D _other)
         {
-            worldLoader = FindObjectOfType<WorldLoader>();
-            if (_other.GetComponent<Pawn>() || _other.CompareTag("PhysProp"))
+            if (!initializedExitZone) return;
+            if (_other.transform.parent.GetComponent<Pawn>() || _other.transform.parent.CompareTag("PhysProp"))
             {
-                SceneManager.MoveGameObjectToScene(_other.gameObject,
-                    SceneManager.GetSceneByName(worldLoader.streamingWorldID));
+                if (_other.transform.parent.parent == streamContainer.transform) return;
+                _other.transform.parent.SetParent(null);
+                if (SceneManager.GetSceneByName(worldLoader.streamingWorldID).IsValid())
+                {
+                    SceneManager.MoveGameObjectToScene(_other.transform.parent.gameObject, SceneManager.GetSceneByName(worldLoader.streamingWorldID));
+                    _other.transform.parent.SetParent(streamContainer.transform);
+                }
             }
         }
 
+        private new void OnTriggerExit2D(Collider2D _other)
+        {
+            worldLoader = FindObjectOfType<WorldLoader>();
+            if (_other.transform.parent.GetComponent<Pawn>() || _other.transform.parent.CompareTag("PhysProp"))
+            {
+                _other.transform.parent.SetParent(null);
+                SceneManager.MoveGameObjectToScene(_other.transform.parent.gameObject, SceneManager.GetActiveScene());
+            }
+        }
+        
         private new void OnTriggerStay(Collider _other)
         {
             if (!initializedExitZone) return;
@@ -90,15 +105,6 @@ namespace Neverway.Framework.LogicSystem
             }
         }
 
-        private new void OnTriggerExit2D(Collider2D _other)
-        {
-            worldLoader = FindObjectOfType<WorldLoader>();
-            if (_other.GetComponent<Pawn>() || _other.CompareTag("PhysProp"))
-            {
-                SceneManager.MoveGameObjectToScene(_other.gameObject, SceneManager.GetActiveScene());
-            }
-        }
-
         private new void OnTriggerExit(Collider _other)
         {
             worldLoader = FindObjectOfType<WorldLoader>();
@@ -106,11 +112,6 @@ namespace Neverway.Framework.LogicSystem
             {
                 _other.transform.SetParent(null);
                 SceneManager.MoveGameObjectToScene(_other.gameObject, SceneManager.GetActiveScene());
-
-                //RotationPositionBinding binding = Game_LevelHelpers.GetObjectWorldStartPosition(_other.gameObject.GetInstanceID());
-
-                //_other.transform.position = binding.position;
-                //_other.transform.rotation = binding.rotation;
             }
         }
 

@@ -722,6 +722,7 @@ GameObject:
   - component: {fileID: 1311382052771912507}
   - component: {fileID: 8146169382757274544}
   - component: {fileID: 3919890984826033889}
+  - component: {fileID: 7245130285941073226}
   m_Layer: 0
   m_Name: L1 Paralax 3
   m_TagString: Untagged
@@ -831,6 +832,19 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
+--- !u!114 &7245130285941073226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1977314827071443551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38bb6ac962ae88a1abb371feab6ed140, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parallaxAmount: {x: 0, y: 0}
 --- !u!1 &2152850546685551286
 GameObject:
   m_ObjectHideFlags: 0
@@ -842,6 +856,7 @@ GameObject:
   - component: {fileID: 4888602541516431465}
   - component: {fileID: 5865901684184342792}
   - component: {fileID: 4681209924466189312}
+  - component: {fileID: 334328382122830794}
   m_Layer: 0
   m_Name: L1 Paralax 3
   m_TagString: Untagged
@@ -951,6 +966,19 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
+--- !u!114 &334328382122830794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2152850546685551286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38bb6ac962ae88a1abb371feab6ed140, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parallaxAmount: {x: 0, y: 0}
 --- !u!1 &2678357567961391496
 GameObject:
   m_ObjectHideFlags: 0
@@ -1227,6 +1255,7 @@ GameObject:
   - component: {fileID: 9219319177384609116}
   - component: {fileID: 2976508538871070675}
   - component: {fileID: 116695991129238824}
+  - component: {fileID: 8781413111802815061}
   m_Layer: 0
   m_Name: L1 Paralax 2
   m_TagString: Untagged
@@ -1336,6 +1365,19 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
+--- !u!114 &8781413111802815061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3378594556710904470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38bb6ac962ae88a1abb371feab6ed140, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parallaxAmount: {x: 0, y: 0}
 --- !u!1 &3379682426058084486
 GameObject:
   m_ObjectHideFlags: 0
@@ -2053,6 +2095,7 @@ GameObject:
   - component: {fileID: 5604003790393443799}
   - component: {fileID: 6675331784340772693}
   - component: {fileID: 1584265995101714514}
+  - component: {fileID: 5594063454425742232}
   m_Layer: 0
   m_Name: L1 Paralax 2
   m_TagString: Untagged
@@ -2162,6 +2205,19 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
+--- !u!114 &5594063454425742232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5590083451862668217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38bb6ac962ae88a1abb371feab6ed140, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parallaxAmount: {x: 0, y: 0}
 --- !u!1 &5768918050779961547
 GameObject:
   m_ObjectHideFlags: 0
@@ -2293,6 +2349,7 @@ GameObject:
   - component: {fileID: 1567829784588529763}
   - component: {fileID: 3081051083818345997}
   - component: {fileID: 9003708111903953159}
+  - component: {fileID: 5478800360936228917}
   m_Layer: 0
   m_Name: L1 Paralax 1
   m_TagString: Untagged
@@ -2402,6 +2459,19 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
+--- !u!114 &5478800360936228917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5963712074582781585}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38bb6ac962ae88a1abb371feab6ed140, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parallaxAmount: {x: 0, y: 0}
 --- !u!1 &6602249864690747815
 GameObject:
   m_ObjectHideFlags: 0
@@ -2937,6 +3007,7 @@ GameObject:
   - component: {fileID: 9188806823047495914}
   - component: {fileID: 1734808447698165164}
   - component: {fileID: 2895397520571512971}
+  - component: {fileID: 732290439534632022}
   m_Layer: 0
   m_Name: L1 Paralax 3
   m_TagString: Untagged
@@ -3046,6 +3117,19 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
+--- !u!114 &732290439534632022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7322606667166484912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38bb6ac962ae88a1abb371feab6ed140, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parallaxAmount: {x: 0, y: 0}
 --- !u!1 &7765300411683612855
 GameObject:
   m_ObjectHideFlags: 0
@@ -3297,6 +3381,7 @@ GameObject:
   - component: {fileID: 1347460836216315780}
   - component: {fileID: 6150864754160921998}
   - component: {fileID: 3900159714148683623}
+  - component: {fileID: 8606107004701685835}
   m_Layer: 0
   m_Name: L1 Paralax 1
   m_TagString: Untagged
@@ -3406,6 +3491,19 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
+--- !u!114 &8606107004701685835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8429975871130757736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38bb6ac962ae88a1abb371feab6ed140, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parallaxAmount: {x: 0, y: 0}
 --- !u!1 &8625368655503969207
 GameObject:
   m_ObjectHideFlags: 0
@@ -3417,6 +3515,7 @@ GameObject:
   - component: {fileID: 7111680128599102673}
   - component: {fileID: 2395151539707111873}
   - component: {fileID: 5710208224634557706}
+  - component: {fileID: 4952743703041622030}
   m_Layer: 0
   m_Name: L1 Paralax 2
   m_TagString: Untagged
@@ -3526,6 +3625,19 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
+--- !u!114 &4952743703041622030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8625368655503969207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38bb6ac962ae88a1abb371feab6ed140, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parallaxAmount: {x: 0, y: 0}
 --- !u!1 &8937933206390548622
 GameObject:
   m_ObjectHideFlags: 0
@@ -3537,6 +3649,7 @@ GameObject:
   - component: {fileID: 3174206960223349222}
   - component: {fileID: 1207775815117929722}
   - component: {fileID: 2937291825976440829}
+  - component: {fileID: 7594983682632174828}
   m_Layer: 0
   m_Name: L1 Paralax 1
   m_TagString: Untagged
@@ -3646,6 +3759,19 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
+--- !u!114 &7594983682632174828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8937933206390548622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38bb6ac962ae88a1abb371feab6ed140, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  parallaxAmount: {x: 0, y: 0}
 --- !u!1 &9111253774586449993
 GameObject:
   m_ObjectHideFlags: 0

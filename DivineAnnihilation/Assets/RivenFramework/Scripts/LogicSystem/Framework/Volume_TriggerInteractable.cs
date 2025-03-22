@@ -71,19 +71,27 @@ namespace Neverway.Framework.LogicSystem
         private new void OnTriggerEnter2D(Collider2D _other)
         {
             base.OnTriggerEnter2D(_other); // Call the base class method
+            SetInteractionIndicatorState();
+
             // Check for interaction
             var interaction = _other.GetComponent<Volume_TriggerInteraction>();
-            if (interaction) Interact(interaction);
-            SetInteractionIndicatorState();
+            if (interaction)
+            {
+                Interact(interaction);
+            }
         }
 
         private new void OnTriggerExit2D(Collider2D _other)
         {
             base.OnTriggerExit2D(_other); // Call the base class method
-            if (_other.CompareTag("Pawn"))
-                if (targetEntity.isPossessed)
-                    targetEntity.isNearInteractable = false;
             SetInteractionIndicatorState();
+
+            // Disable the indicator if the player left
+            // (Shouldn't `SetInteractionIndicatorState();` already take care of this?? ~Liz)
+            if (_other.CompareTag("Pawn") && targetEntity.isPossessed)
+            {
+                targetEntity.isNearInteractable = false;
+            }
         }
 
         private new void OnTriggerEnter(Collider _other)
@@ -117,12 +125,12 @@ namespace Neverway.Framework.LogicSystem
         //=-----------------=
         private void SetInteractionIndicatorState()
         {
-            if (interactionIndicator.activeInHierarchy)
-                interactionIndicator.GetComponent<Animator>().Play(useTalkIndicator ? "talk" : "use");
 
             if (GetPlayerInTrigger() && !hideIndicator)
             {
                 interactionIndicator.SetActive(true);
+                if (useTalkIndicator) interactionIndicator.GetComponent<Animator>().Play("talk");
+                if (!useTalkIndicator) interactionIndicator.GetComponent<Animator>().Play("use");
             }
             else
             {
@@ -141,6 +149,7 @@ namespace Neverway.Framework.LogicSystem
             onInteract.Invoke();
             // Dear future me, please keep in mind that this will not be called unless the onInteractSignal is set. I don't know if I intended for it to work that way. (P.S. I am using "-" for empty activations) ~Past Liz M.
             // Dear past me, you are a fool and a coward. I fixed it. ~Future Liz M.
+            // Dear past and future me, you guys are clowns. ~Future Future Liz M.
 
             // Flip the current activation state
             StartCoroutine(WaitUnpower());

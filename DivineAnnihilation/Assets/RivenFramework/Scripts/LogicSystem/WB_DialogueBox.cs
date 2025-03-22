@@ -6,10 +6,12 @@
 //
 //=============================================================================
 
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
-using Neverway.Framework.LogicSystem;
+using Neverway;
+using Neverway.Framework.PawnManagement;
 
 namespace Neverway.Framework.LogicSystem
 {
@@ -20,6 +22,7 @@ namespace Neverway.Framework.LogicSystem
         //=-----------------=
         public DialogueEvent dialogueEvent;
         public float printSpeed = 0.05f;
+        public bool autoProgress;
 
 
         //=-----------------=
@@ -39,6 +42,9 @@ namespace Neverway.Framework.LogicSystem
         //=-----------------=
         // Mono Functions
         //=-----------------=
+        private void Start()
+        {
+        }
 
 
         //=-----------------=
@@ -58,13 +64,30 @@ namespace Neverway.Framework.LogicSystem
                 dialogue.text = currentText;
                 yield return new WaitForSeconds(printSpeed / dialogueEvent.dialogue[currentIndex].textSpeed);
             }
+            dialogueEvent.dialogue[currentIndex].OnCompleted.Invoke();
 
-            StartCoroutine(NextFrame());
+            if (autoProgress)
+            {
+                StartCoroutine(NextFrame());
+            }
         }
 
-        private IEnumerator NextFrame()
+        public IEnumerator NextFrame()
         {
             yield return new WaitForSeconds(dialogueEvent.dialogue[currentIndex].endDelay);
+            if (dialogueEvent.dialogue.Count - 1 == currentIndex)
+            {
+                Destroy(gameObject);
+            }
+            else
+            {
+                currentIndex++;
+                PrintFrame();
+            }
+        }
+
+        public void QuickNextFrame()
+        {
             if (dialogueEvent.dialogue.Count - 1 == currentIndex)
             {
                 Destroy(gameObject);

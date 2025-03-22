@@ -151,7 +151,7 @@ namespace Neverway
                 }
                 else //If player wasn't holding anything, then spawn an interactionVolume in front of the camera for a frame.
                 {
-                    var interaction = Instantiate(interactionVolume, viewCamera.transform);
+                    var interaction = Instantiate(interactionVolume, _pawn.transform);
                     interaction.transform.GetChild(0).GetComponent<Volume_TriggerInteraction>().targetPawn = _pawn;
                     Destroy(interaction, 0.1f);
                 }

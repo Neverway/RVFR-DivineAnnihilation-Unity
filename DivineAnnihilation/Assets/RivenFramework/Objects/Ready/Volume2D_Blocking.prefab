@@ -8,6 +8,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 74378235263267266, guid: 47af05ebdd106fc8da565664606218af,
+        type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4363178017767143748, guid: 47af05ebdd106fc8da565664606218af,
         type: 3}
       propertyPath: actorId

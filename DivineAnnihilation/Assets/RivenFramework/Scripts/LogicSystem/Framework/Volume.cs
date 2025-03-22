@@ -117,7 +117,7 @@ namespace Neverway.Framework.LogicSystem
             if (_other.CompareTag("PhysProp"))
             {
                 // Don't register held objects
-                if (_other.gameObject.transform.parent.GetComponent<Object_Grabbable>())
+                if (_other.gameObject.transform.parent.GetComponent<Object_Grabbable>() && ignoreHeldObjects)
                 {
                     if (_other.gameObject.transform.parent.GetComponent<Object_Grabbable>().isHeld)
                     {
