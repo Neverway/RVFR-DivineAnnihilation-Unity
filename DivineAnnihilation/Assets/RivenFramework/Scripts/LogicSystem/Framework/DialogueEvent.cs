@@ -17,6 +17,7 @@ namespace Neverway.Framework.LogicSystem
     {
         public string name;
         [TextArea] public string text;
+        public Sprite portrait;
         public float textSpeed=1f;
         public float endDelay=1f;
         public UnityEvent OnCompleted;
