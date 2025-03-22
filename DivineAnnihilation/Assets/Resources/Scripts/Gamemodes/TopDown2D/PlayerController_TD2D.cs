@@ -41,11 +41,13 @@ namespace Neverway
 
         [HideInInspector] public float yRotation;
         [HideInInspector] public float xRotation;
+        public Vector2 facingDirection;
 
 
         //=-----------------=
         // Reference Variables
         //=-----------------=
+        private Animator animator;
         private GameInstance gameInstance;
         private Rigidbody2D rigidbody;
         private Camera viewCamera;
@@ -65,6 +67,7 @@ namespace Neverway
             gameInstance = FindObjectOfType<GameInstance>();
             rigidbody = _pawn.GetComponent<Rigidbody2D>();
             viewCamera = _pawn.GetComponentInChildren<Camera>();
+            animator = _pawn.GetComponent<Animator>();
 
             // Setup inputs
             tdActions = new InputActions().TopDown;
@@ -75,6 +78,8 @@ namespace Neverway
             rigidbody.freezeRotation = true;
 
             // Subscribe to events
+            _pawn.OnPawnHurt += () => { OnHurt(_pawn); };
+            _pawn.OnPawnHeal += () => { OnHeal(_pawn); };
             _pawn.OnPawnDeath += () => { OnDeath(_pawn); };
 
             // Turn off jump cheat
@@ -163,6 +168,15 @@ namespace Neverway
             // Pawn movement
             moveDirection = _pawn.transform.up * tdActions.Move.ReadValue<Vector2>().y +
                             _pawn.transform.right * tdActions.Move.ReadValue<Vector2>().x;
+            
+            // Set Animator Moving Direction
+            animator.SetFloat("MoveX", moveDirection.x);
+            animator.SetFloat("MoveY", moveDirection.y);
+            // Set Animator Idling Direction
+            if (moveDirection.x != 0 || moveDirection.y != 0) { facingDirection = moveDirection; }
+            animator.SetFloat("LastX", facingDirection.x);
+            animator.SetFloat("LastY", facingDirection.y);
+            
             ControlDrag(_pawn);
             ControlSprinting(_pawn);
         }
@@ -321,6 +335,16 @@ namespace Neverway
             {
                 _pawn.currentState.movementSpeed = Mathf.Lerp(_pawn.currentState.movementSpeed, _pawn.defaultState.movementSpeed, _pawn.currentState.sprintAcceleration * Time.deltaTime);
             }
+        }
+
+        private void OnHurt(Pawn _pawn)
+        {
+            _pawn.GetComponent<Animator>().Play("Hurt");
+        }
+
+        private void OnHeal(Pawn _pawn)
+        {
+            _pawn.GetComponent<Animator>().Play("Heal");
         }
 
         private void OnDeath(Pawn _pawn)

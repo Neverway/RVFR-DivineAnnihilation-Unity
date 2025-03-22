@@ -24226,9 +24226,21 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5697228767231832483, guid: a6164917166fccd8c9ac68a26e0ad938,
         type: 3}
+      propertyPath: dialogueEvent.dialogue.Array.data[0].portrait
+      value: 
+      objectReference: {fileID: 21300000, guid: f291f4d1f4d38633a8fffd45f1c5f855,
+        type: 3}
+    - target: {fileID: 5697228767231832483, guid: a6164917166fccd8c9ac68a26e0ad938,
+        type: 3}
       propertyPath: dialogueEvent.dialogue.Array.data[1].endDelay
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5697228767231832483, guid: a6164917166fccd8c9ac68a26e0ad938,
+        type: 3}
+      propertyPath: dialogueEvent.dialogue.Array.data[1].portrait
+      value: 
+      objectReference: {fileID: 21300000, guid: 89bc5ba76cd1932088ec4f9ce470886a,
+        type: 3}
     - target: {fileID: 5697228767231832483, guid: a6164917166fccd8c9ac68a26e0ad938,
         type: 3}
       propertyPath: dialogueEvent.dialogue.Array.data[2].endDelay
@@ -24236,9 +24248,21 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5697228767231832483, guid: a6164917166fccd8c9ac68a26e0ad938,
         type: 3}
+      propertyPath: dialogueEvent.dialogue.Array.data[2].portrait
+      value: 
+      objectReference: {fileID: 21300000, guid: 89bc5ba76cd1932088ec4f9ce470886a,
+        type: 3}
+    - target: {fileID: 5697228767231832483, guid: a6164917166fccd8c9ac68a26e0ad938,
+        type: 3}
       propertyPath: dialogueEvent.dialogue.Array.data[3].endDelay
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5697228767231832483, guid: a6164917166fccd8c9ac68a26e0ad938,
+        type: 3}
+      propertyPath: dialogueEvent.dialogue.Array.data[3].portrait
+      value: 
+      objectReference: {fileID: 21300000, guid: f291f4d1f4d38633a8fffd45f1c5f855,
+        type: 3}
     - target: {fileID: 5697228767231832483, guid: a6164917166fccd8c9ac68a26e0ad938,
         type: 3}
       propertyPath: dialogueEvent.dialogue.Array.data[0].textSpeed
@@ -24465,6 +24489,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1314664681}
     m_Modifications:
+    - target: {fileID: 102114343315576932, guid: d0da54ddc21e5ed9991fb355bc01b881,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2448181450499351524, guid: d0da54ddc21e5ed9991fb355bc01b881,
         type: 3}
       propertyPath: m_Name
@@ -24507,6 +24536,12 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 581fc7809c7c4c40cac9346579d15446,
         type: 2}
+    - target: {fileID: 7278457974887481479, guid: d0da54ddc21e5ed9991fb355bc01b881,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: d11907d794f54344c8069fdfdf15791c,
+        type: 3}
     - target: {fileID: 7443549735799978621, guid: d0da54ddc21e5ed9991fb355bc01b881,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -24720,6 +24755,12 @@ PrefabInstance:
       propertyPath: dialogueEvent.dialogue.Array.data[1].endDelay
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 5730411353015276246, guid: c9aa2589a308c5da7a4d8831c0024c4e,
+        type: 3}
+      propertyPath: dialogueEvent.dialogue.Array.data[1].portrait
+      value: 
+      objectReference: {fileID: 21300000, guid: 89bc5ba76cd1932088ec4f9ce470886a,
+        type: 3}
     - target: {fileID: 5730411353015276246, guid: c9aa2589a308c5da7a4d8831c0024c4e,
         type: 3}
       propertyPath: dialogueEvent.dialogue.Array.data[1].textSpeed

@@ -12,6 +12,7 @@ using TMPro;
 using UnityEngine;
 using Neverway;
 using Neverway.Framework.PawnManagement;
+using UnityEngine.UI;
 
 namespace Neverway.Framework.LogicSystem
 {
@@ -35,6 +36,7 @@ namespace Neverway.Framework.LogicSystem
         //=-----------------=
         // Reference Variables
         //=-----------------=
+        [SerializeField] private Image portrait;
         [SerializeField] private TMP_Text name;
         [SerializeField] private TMP_Text dialogue;
 
@@ -50,12 +52,6 @@ namespace Neverway.Framework.LogicSystem
         //=-----------------=
         // Internal Functions
         //=-----------------=
-        public void PrintFrame()
-        {
-            name.text = dialogueEvent.dialogue[currentIndex].name;
-            StartCoroutine(ShowText());
-        }
-
         private IEnumerator ShowText()
         {
             for (int i = 0; i < dialogueEvent.dialogue[currentIndex].text.Length; i++)
@@ -70,6 +66,35 @@ namespace Neverway.Framework.LogicSystem
             {
                 StartCoroutine(NextFrame());
             }
+        }
+
+        private void SetDialogueMode()
+        {
+            var textOffset = dialogue.rectTransform;
+            if (portrait.sprite)
+            {
+                // Set to dialogue mode where we show the portrait and name
+                portrait.enabled = true;
+                dialogue.rectTransform.offsetMin = new Vector2(280, textOffset.offsetMin.y);
+            }
+            else
+            {
+                // Set to dialogue mode where we show the portrait and name
+                portrait.enabled = false;
+                dialogue.rectTransform.offsetMin = new Vector2(32, textOffset.offsetMin.y);
+            }
+        }
+
+
+        //=-----------------=
+        // External Functions
+        //=-----------------=
+        public void PrintFrame()
+        {
+            portrait.sprite = dialogueEvent.dialogue[currentIndex].portrait;
+            name.text = dialogueEvent.dialogue[currentIndex].name;
+            SetDialogueMode();
+            StartCoroutine(ShowText());
         }
 
         public IEnumerator NextFrame()
@@ -98,10 +123,5 @@ namespace Neverway.Framework.LogicSystem
                 PrintFrame();
             }
         }
-
-
-        //=-----------------=
-        // External Functions
-        //=-----------------=
     }
 }
